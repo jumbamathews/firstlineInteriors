@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firstline Editor Studio — Editable CMS &amp; BOQ Backend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/studio.css" />
+</head>
+<body>
+
+  <!-- Login Gate -->
+  <div id="loginGate" class="login-gate" style="display: none;">
+    <form class="login-card" id="loginForm">
+      <div style="font-family:var(--font-head); font-size:11px; letter-spacing:.14em; color:var(--brass); text-transform:uppercase; margin-bottom:8px;">
+        Firstline Interiors
+      </div>
+      <h2 style="font-family:var(--font-head); margin:0 0 8px;">Editor Studio Backend</h2>
+      <p style="font-size:13.5px; color:var(--muted); margin:0 0 20px;">
+        Sign in to edit website copy, manage the 9 factory collections, upload lookbook media, and review BOQ inquiries.
+      </p>
+      <div class="field">
+        <label for="studioPassword">Studio Access Key</label>
+        <input type="password" id="studioPassword" class="input" placeholder="Enter access key" required />
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:16px;">
+        Default dev key: <code style="color:var(--brass);">firstline2026</code>
+      </div>
+      <button type="submit" class="btn btn-brass" style="width:100%;">Unlock Editor Studio</button>
+      <div id="loginError" style="color:#ff8e86; font-size:13px; margin-top:12px;"></div>
+      <div style="margin-top:18px; text-align:center;">
+        <a href="/" style="font-size:12.5px; color:var(--muted); text-decoration:underline;">← Back to Public Website</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Studio Shell -->
+  <div id="studioShell" class="studio-shell" style="display: none;">
+    <aside class="sidebar">
+      <div>
+        <div style="padding: 6px 10px 18px; border-bottom: 1px solid var(--border-soft); margin-bottom: 14px;">
+          <div style="font-family:var(--font-head); font-weight:800; font-size:13px; letter-spacing:.12em; color:var(--brass);">FIRSTLINE STUDIO</div>
+          <div style="font-size:11.5px; color:var(--muted);">Editable Website Backend</div>
+        </div>
+
+        <nav id="studioNav">
+          <button class="nav-item active" data-tab="brand-hero">Brand &amp; Hero</button>
+          <button class="nav-item" data-tab="process-health">Process &amp; Healthcare</button>
+          <button class="nav-item" data-tab="collections">Collections &amp; SKUs</button>
+          <button class="nav-item" data-tab="lookbook">Lookbook Spaces</button>
+          <button class="nav-item" data-tab="tour-contact">Tour &amp; BOQ Desk</button>
+          <button class="nav-item" data-tab="inquiries">
+            BOQ Inquiries <span class="badge" id="inqBadge">0</span>
+          </button>
+          <button class="nav-item" data-tab="media">Media Library</button>
+        </nav>
+      </div>
+
+      <div style="display:grid; gap:8px; padding-top:14px; border-top:1px solid var(--border-soft);">
+        <a href="/" target="_blank" class="btn btn-outline btn-sm">View Live Site ↗</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <strong id="tabHeading" style="font-family:var(--font-head); font-size:15px;">Brand &amp; Hero</strong>
+          <span id="dirtyBadge" style="display:none; margin-left:10px; font-size:11.5px; color:var(--brass);">● Unsaved changes</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Export JSON</button>
+          <button type="button" id="resetDefaultsBtn" class="btn btn-danger btn-sm">Reset Defaults</button>
+          <button type="button" id="saveAllBtn" class="btn btn-brass">Save &amp; Publish Changes</button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="studioMain"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="studioToast"></div>
+  <script src="/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOQ Inquiry Desk — Firstline Interiors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="contact">
+  <div id="siteShellHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <span>BOQ Inquiry Desk</span></div>
+      <h1 id="contactTitle">Request a Factory-Direct Quote &amp; Audited BOQ</h1>
+      <p id="contactIntro">Share your floor plan, BOQ, room/bed count, or shortlisted SKUs. Our Nairobi &amp; Mombasa engineering desk responds within 24 business hours.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="eyebrow" id="contactEyebrow">BOQ Inquiry Desk</div>
+      <div class="contact-grid">
+        <form class="form-card" id="boqForm" enctype="multipart/form-data">
+          <div class="form-row">
+            <div class="field">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" class="input" required placeholder="e.g., Dr. Wanjiku Kamau / David Otieno" />
+            </div>
+            <div class="field">
+              <label for="phone">WhatsApp / Phone *</label>
+              <input type="text" id="phone" name="phone" class="input" required placeholder="+254 7XX XXX XXX" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" class="input" required placeholder="you@organization.co.ke" />
+            </div>
+            <div class="field">
+              <label for="location">Project Location *</label>
+              <input type="text" id="location" name="location" class="input" required placeholder="e.g., Westlands, Nairobi / Nyali, Mombasa" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="serviceScope">Service Scope</label>
+              <select id="serviceScope" name="serviceScope" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="attachment">Attach BOQ / Floor Plan (Optional)</label>
+              <input type="file" id="attachment" name="attachment" class="input" accept=".pdf,.xlsx,.xls,.csv,.dwg,.png,.jpg,.jpeg" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes" style="display:block; font-family:var(--font-head); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); margin-bottom:6px;">
+              Project Scope, Room/Bed Counts, SKUs &amp; Target Handover
+            </label>
+            <textarea id="notes" name="notes" rows="4" class="textarea" placeholder="Describe your floor area, room/bed count, preferred finishes, or target handover date..."></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <button type="submit" class="btn btn-primary" id="submitBoqBtn">Submit Project Brief to Firstline Interiors</button>
+            <a id="sendBriefWaBtn" target="_blank" rel="noopener" class="btn btn-whatsapp">Send Current Brief via WhatsApp</a>
+          </div>
+          <div id="formFeedback" style="margin-top: 14px; font-size: 13.5px; font-weight: 600;"></div>
+        </form>
+
+        <aside class="contact-sidebar">
+          <div>
+            <div class="eyebrow" style="color: var(--brass);">Direct Engineering Desk</div>
+            <h3 style="color: #fff;">Nairobi · Mombasa / Nyali · East Africa</h3>
+            <p style="color: rgba(247,245,240,0.75); font-size: 14px;">
+              Speak directly with our procurement engineers or attach your architectural drawings for a factory-reconciled BOQ.
+            </p>
+            <div id="sidebarContacts" style="display: grid; gap: 10px; margin-top: 18px; font-size: 14px;"></div>
+          </div>
+
+          <div class="brief-preview-box">
+            <div style="font-family: var(--font-head); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--brass); margin-bottom: 6px;">
+              Attached Project Brief (<span id="sidebarBriefCount">0</span> Items)
+            </div>
+            <div id="sidebarBriefSummary" style="color: rgba(247,245,240,0.82);">
+              No SKUs shortlisted yet. Browse the Direct Factory Collection or Lookbook to add items.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteShellFooter"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
