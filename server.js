@@ -7,7 +7,18 @@ const defaultContent = require('./data/default-content');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const STUDIO_PASSWORD = process.env.STUDIO_PASSWORD || 'firstline2026';
+// No built-in default: set STUDIO_PASSWORD in the environment. If missing, a random
+// one is generated for this run only (and never printed), so the studio is locked.
+const STUDIO_PASSWORD = process.env.STUDIO_PASSWORD || crypto.randomBytes(24).toString('hex');
+if (!process.env.STUDIO_PASSWORD) {
+  console.warn('WARNING: STUDIO_PASSWORD is not set; Editor Studio login is effectively disabled.');
+}
+const loginAttempts = new Map(); // ip -> { count, resetAt }
+function safeEqual(a, b) {
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
 
 const DATA_DIR = path.join(__dirname, 'data');
 const CONTENT_FILE = path.join(DATA_DIR, 'site-content.json');
@@ -209,9 +220,19 @@ app.get('/api/studio/session', (req, res) => {
 
 app.post('/api/studio/login', (req, res) => {
   const { password } = req.body || {};
-  if (password !== STUDIO_PASSWORD) {
+  const ip = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress;
+  const now = Date.now();
+  let rec = loginAttempts.get(ip);
+  if (!rec || now > rec.resetAt) rec = { count: 0, resetAt: now + 15 * 60 * 1000 };
+  if (rec.count >= 8) {
+    return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
+  }
+  if (!safeEqual(password || '', STUDIO_PASSWORD)) {
+    rec.count++;
+    loginAttempts.set(ip, rec);
     return res.status(401).json({ error: 'Invalid studio access key' });
   }
+  loginAttempts.delete(ip);
   const token = crypto.randomBytes(24).toString('hex');
   sessions.set(token, {
     createdAt: Date.now(),
@@ -219,7 +240,7 @@ app.post('/api/studio/login', (req, res) => {
   });
   res.setHeader(
     'Set-Cookie',
-    `fl_studio_token=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${7 * 24 * 3600}`
+    `fl_studio_token=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${7 * 24 * 3600}${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`
   );
   res.json({ authenticated: true });
 });

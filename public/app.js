@@ -83,7 +83,6 @@
               <button class="brief-pill" id="openBriefBtn" type="button">
                 Project Brief <span class="brief-count" id="briefCount">0</span>
               </button>
-              <a href="/studio" class="studio-link-btn" title="Open Editable Editor Studio">Editor Studio</a>
               <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">☰</button>
             </div>
           </div>
@@ -101,8 +100,6 @@
                   `<a href="${n.href}" class="mobile-nav-link" style="font-weight:${n.id === currentPage ? '700' : '500'}; color:${n.id === currentPage ? 'var(--terracotta)' : 'inherit'};">${escapeHtml(n.label)}</a>`
               )
               .join('')}
-            <hr style="border: 0; border-top: 1px solid var(--border); width: 100%;" />
-            <a href="/studio" class="btn btn-brass">Open Editor Studio Backend</a>
           </div>
         </div>
       `;
@@ -131,7 +128,6 @@
               </div>
               <div class="footer-links">
                 <strong style="color: #fff; font-family: var(--font-head); font-size: 12px; letter-spacing: .08em;">MANAGEMENT</strong>
-                <a href="/studio">Firstline Editor Studio (CMS &amp; Leads)</a>
                 <a href="/process#tour">5-Day Foshan &amp; Guangzhou Sourcing Tour</a>
               </div>
             </div>

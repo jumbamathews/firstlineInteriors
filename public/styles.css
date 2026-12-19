@@ -932,3 +932,17 @@ h3 { font-size: 1.2rem; font-weight: 700; }
   .look-card.span-7, .look-card.span-5, .look-card.span-4, .look-card.span-12 { grid-column: span 12; min-height: 280px; }
   .wa-fab span.wa-text { display: none; }
 }
+
+/* ---- Mobile header & overflow fixes ---- */
+html, body { overflow-x: hidden; max-width: 100%; }
+.header-inner { min-width: 0; }
+.brand-link { min-width: 0; flex-shrink: 1; }
+.brand-text { min-width: 0; }
+.brand-name, .brand-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 680px) {
+  .header-inner { gap: 8px; min-height: 64px; }
+  .brand-sub { display: none; }
+  .brand-name { font-size: 12px; letter-spacing: 0.08em; white-space: normal; line-height: 1.15; }
+  .brief-pill { padding: 7px 10px; font-size: 10.5px; }
+  .header-actions { gap: 6px; }
+}
